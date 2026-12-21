@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101713">
+<meta name="description" content="SOKAL AI 2.0 - Your All-in-One AI Assistant">
+<title>SOKAL AI 2.0</title>
+<style>
+:root{--green:#20c879;--bg:#101713;--card:#19251f;--text:#fff;--muted:#a8c8b5}
+body.light{--bg:#f3fff7;--card:#fff;--text:#14251b;--muted:#557262}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;transition:.25s;min-height:100vh}
+header{padding:16px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--green);position:sticky;top:0;background:var(--bg);z-index:2}
+.logo{color:var(--green);font-size:21px;font-weight:800;letter-spacing:.3px}
+button{cursor:pointer;color:var(--green);background:transparent;border:1px solid var(--green);border-radius:10px;padding:10px 14px;font-weight:600}
+.container{max-width:900px;margin:auto;padding:22px 16px}
+.welcome{text-align:center;padding:34px 10px 24px}
+.welcome h1{color:var(--green);font-size:clamp(24px,5vw,34px);margin-bottom:10px}
+.welcome p{color:var(--muted)}
+.search{display:flex;gap:8px;margin:18px 0 30px}
+input{min-width:0;width:100%;background:var(--card);color:var(--text);border:1px solid var(--green);padding:15px;border-radius:12px;outline:none;font-size:15px}
+h2{font-size:20px;margin-bottom:15px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.tool{background:var(--card);border:1px solid var(--green);padding:20px 12px;border-radius:15px;text-align:center;min-height:112px}
+.tool span{font-size:27px;display:block;margin-bottom:9px}
+.tool h3{font-size:15px;color:var(--green)}
+.tool p{font-size:12px;color:var(--muted);margin-top:7px}
+.notice{margin-top:22px;padding:13px;border:1px solid var(--green);border-radius:12px;color:var(--muted);font-size:13px;line-height:1.5}
+footer{text-align:center;color:var(--muted);padding:30px 10px;font-size:13px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">✦ SOKAL AI 2.0</div>
+  <button onclick="toggleTheme()" id="themeBtn" aria-label="Change theme">☀️ Light</button>
+</header>
+<main class="container">
+  <section class="welcome">
+    <h1>Hello! Welcome to SOKAL AI</h1>
+    <p>Your All-in-One AI Assistant</p>
+  </section>
+  <div class="search">
+    <input id="prompt" type="text" placeholder="Ask anything..." aria-label="Write your question">
+    <button onclick="sendMessage()" aria-label="Send">➤</button>
+  </div>
+  <h2>Explore AI Tools</h2>
+  <section class="grid">
+    <div class="tool"><span>💬</span><h3>AI Chat</h3><p>Ask anything</p></div>
+    <div class="tool"><span>🎨</span><h3>AI Image</h3><p>Create images</p></div>
+    <div class="tool"><span>🎬</span><h3>AI Video</h3><p>Create videos</p></div>
+    <div class="tool"><span>🎵</span><h3>AI Music</h3><p>Create music</p></div>
+    <div class="tool"><span>🎙️</span><h3>AI Voice</h3><p>Generate voice</p></div>
+    <div class="tool"><span>🖼️</span><h3>Photo Editor</h3><p>Edit photos</p></div>
+    <div class="tool"><span>💻</span><h3>AI Coding</h3><p>Write code</p></div>
+    <div class="tool"><span>📄</span><h3>AI PDF</h3><p>Read documents</p></div>
+    <div class="tool"><span>🌍</span><h3>Translator</h3><p>Translate languages</p></div>
+    <div class="tool"><span>✨</span><h3>Logo Maker</h3><p>Create logos</p></div>
+    <div class="tool"><span>📸</span><h3>Thumbnail</h3><p>Create thumbnails</p></div>
+    <div class="tool"><span>✍️</span><h3>AI Writer</h3><p>Write anything</p></div>
+  </section>
+  <div class="notice">এটি SOKAL AI 2.0-এর প্রাথমিক UI। AI Chat, Image, Video ও Music চালু করতে পরে নিরাপদ backend এবং উপযুক্ত AI service যুক্ত করতে হবে।</div>
+</main>
+<footer>SOKAL AI 2.0<br>Your AI, Your World 💚</footer>
+<script>
+function toggleTheme(){
+  document.body.classList.toggle('light');
+  const light=document.body.classList.contains('light');
+  document.getElementById('themeBtn').textContent=light?'🌙 Dark':'☀️ Light';
+}
+function sendMessage(){
+  const value=document.getElementById('prompt').value.trim();
+  if(!value){alert('Please write something first!');return;}
+  alert('AI connection will be added in the next development step.');
+}
+</script>
+</body>
+</html>
